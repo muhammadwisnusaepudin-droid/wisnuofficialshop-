@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisnu Official Shop</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 100%),
+        url('https://images.unsplash.com/photo-1528701800489-20e82cbe0f5d?auto=format&fit=crop&w=1200&q=70');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+    }
+
+    .hero p {
+      margin: 0.75rem auto 0;
+      max-width: 32rem;
+      font-size: 1.1rem;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem auto 3rem;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .product-card img {
+      width: 100%;
+      display: block;
+    }
+
+    .product-card h2 {
+      margin: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .product-card p {
+      margin: 0 1rem 1rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .product-card button {
+      width: calc(100% - 2rem);
+      margin: 0 1rem 1rem;
+      padding: 0.9rem;
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .product-card button:hover {
+      background: var(--primary-dark);
+    }
+
+    .cart-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .cart-panel h2 {
+      margin-top: 0;
+    }
+
+    #cart-items {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+    }
+
+    .cart-item span {
+      display: block;
+    }
+
+    .cart-item small {
+      color: var(--muted);
+    }
+
+    .cart-item button {
+      border: none;
+      background: transparent;
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-top: 1px solid #e5e7eb;
+      margin-bottom: 1rem;
+    }
+
+    .checkout-button {
+      width: 100%;
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .checkout-button:hover {
+      background: #059669;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.95rem;
+      margin-top: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      background: white;
+      appearance: none;
+    }
+
+    .payment-instructions {
+      margin-top: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      color: var(--muted);
+    }
+
+    .payment-instructions img {
+      width: 100%;
+      max-width: 380px;
+      display: block;
+      margin: 0.75rem auto 0;
+      border-radius: 0.75rem;
+      border: 1px solid #d1d5db;
+    }
+
+    .payment-overlay-card img {
+      width: 100%;
+      max-width: 380px;
+      margin: 1rem auto;
+      border-radius: 1rem;
+      border: 1px solid #d1d5db;
+      display: block;
+    }
+
+    .info-note {
+      margin-top: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      color: var(--muted);
+    }
+
+    .payment-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .payment-overlay.hidden {
+      display: none;
+    }
+
+    .payment-overlay-card {
+      width: min(460px, 100%);
+      background: white;
+      border-radius: 1.25rem;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 30px 90px rgba(15, 23, 42, 0.25);
+      position: relative;
+    }
+
+    .payment-overlay-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    .payment-overlay-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .payment-overlay-amount {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .payment-overlay-card img {
+      width: 100%;
+      max-width: 380px;
+      margin: 1rem auto;
+      border-radius: 1rem;
+      border: 1px solid #d1d5db;
+      display: block;
+    }
+
+    .payment-overlay-card button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary);
+      border: none;
+      border-radius: 0.85rem;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .payment-check {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: #10b981;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 2.5rem;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .payment-check.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-panel {
+        margin-top: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Wisnu Official Shop</h1>
+      <p>Temukan sepatu Nike dan topi MLB resmi dengan proses pembayaran mudah.</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="products">
+      <article class="product-card" data-name="Nike Air Max" data-price="1450000">
+        <img src="images/Nike Air Max.avif" alt="Nike Air Max">
+        <h2>Nike Air Max</h2>
+        <p>Rp 1.450.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+      <article class="product-card" data-name="Nike Air Force 1" data-price="1350000">
+        <img src="images/Nike Air Force 1.avif" alt="Nike Air Force 1">
+        <h2>Nike Air Force 1</h2>
+        <p>Rp 1.350.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+      <article class="product-card" data-name="Nike Dunk Low" data-price="1650000">
+        <img src="images/Nike Dunk Low.webp" alt="Nike Dunk Low">
+        <h2>Nike Dunk Low</h2>
+        <p>Rp 1.650.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+      <article class="product-card" data-name="Nike Running Shoes" data-price="1250000">
+        <img src="images/Nike Running Shoes.avif" alt="Nike Running Shoes">
+        <h2>Nike Running Shoes</h2>
+        <p>Rp 1.250.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+      <article class="product-card" data-name="Topi MLB New York Yankees" data-price="245000">
+        <img src="images/Topi MLB New York Yankees.jpg" alt="Topi MLB New York Yankees">
+        <h2>Topi MLB New York Yankees</h2>
+        <p>Rp 245.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+      <article class="product-card" data-name="Topi MLB Los Angeles Dodgers" data-price="245000">
+        <img src="images/Topi MLB Los Angeles Dodgers.jpg" alt="Topi MLB Los Angeles Dodgers">
+        <h2>Topi MLB Los Angeles Dodgers</h2>
+        <p>Rp 245.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+      <article class="product-card" data-name="Topi MLB Chicago Cubs" data-price="245000">
+        <img src="images/Topi MLB Chicago Cubs.webp" alt="Topi MLB Chicago Cubs">
+        <h2>Topi MLB Chicago Cubs</h2>
+        <p>Rp 245.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+      <article class="product-card" data-name="Topi MLB Boston Red Sox" data-price="245000">
+        <img src="images/Topi MLB Boston Red Sox.webp" alt="Topi MLB Boston Red Sox">
+        <h2>Topi MLB Boston Red Sox</h2>
+        <p>Rp 245.000</p>
+        <button class="add-to-cart">Tambah ke Keranjang</button>
+      </article>
+    </section>
+
+    <aside class="cart-panel">
+      <h2>Keranjang</h2>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cart-total">Rp 0</strong>
+      </div>
+      <form id="checkout-form">
+        <label for="buyer-name">Nama Pembeli</label>
+        <input type="text" id="buyer-name" required>
+
+        <label for="buyer-email">Email Pembeli</label>
+        <input type="email" id="buyer-email">
+
+        <label for="buyer-address">Alamat Pengiriman</label>
+        <textarea id="buyer-address" rows="3" required></textarea>
+
+        <label for="payment-method">Metode Pembayaran</label>
+        <select id="payment-method" required>
+          <option value="email">Order via Email</option>
+          <option value="ewallet">E-Wallet (Dana / OVO / LinkAja)</option>
+          <option value="qris">QRIS</option>
+        </select>
+
+        <div id="payment-instructions" class="payment-instructions">
+          Pilih metode pembayaran di atas untuk melihat instruksi.
+        </div>
+
+        <button type="submit" class="checkout-button">Checkout</button>
+      </form>
+      <div class="info-note">
+        <p>Setelah klik checkout, pesanan akan diproses sesuai metode pembayaran yang dipilih.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="payment-overlay" class="payment-overlay hidden" aria-hidden="true">
+    <div class="payment-overlay-card">
+      <div id="payment-check" class="payment-check">✓</div>
+      <h3>Bayar Terlebih Dahulu</h3>
+      <p id="payment-overlay-text">Silakan bayar sesuai metode yang dipilih, lalu konfirmasi.</p>
+      <div id="payment-overlay-amount" class="payment-overlay-amount"></div>
+      <img id="payment-overlay-image" src="https://via.placeholder.com/300x300?text=Instruksi+Pembayaran" alt="Instruksi Pembayaran">
+      <button id="pay-now-button" type="button">Konfirmasi Pembayaran</button>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const checkoutForm = document.getElementById('checkout-form');
+    const buyerNameEl = document.getElementById('buyer-name');
+    const buyerEmailEl = document.getElementById('buyer-email');
+    const buyerAddressEl = document.getElementById('buyer-address');
+    const paymentMethodEl = document.getElementById('payment-method');
+    const paymentInstructionsEl = document.getElementById('payment-instructions');
+    const paymentOverlayEl = document.getElementById('payment-overlay');
+    const paymentOverlayText = document.getElementById('payment-overlay-text');
+    const paymentOverlayAmount = document.getElementById('payment-overlay-amount');
+    const paymentOverlayImage = document.getElementById('payment-overlay-image');
+    const paymentCheckEl = document.getElementById('payment-check');
+    const payNowButton = document.getElementById('pay-now-button');
+
+    let paymentCompleted = false;
+
+    const SELLER_EMAIL = 'muhammadwisnusaepudin@gmail.com';
+
+    function showPaymentOverlay(method) {
+      paymentCompleted = false;
+      paymentCheckEl.classList.remove('visible');
+      payNowButton.disabled = false;
+      payNowButton.textContent = 'Konfirmasi Pembayaran';
+
+      if (method === 'ewallet') {
+        paymentOverlayText.textContent = 'Bayar menggunakan E-Wallet ke nomor 083148038815. Setelah bayar, klik Konfirmasi Pembayaran.';
+        paymentOverlayImage.src = 'https://via.placeholder.com/380x220?text=E-Wallet';
+        paymentOverlayImage.alt = 'Instruksi E-Wallet';
+      } else {
+        paymentOverlayText.textContent = 'Bayar menggunakan QRIS dengan memindai kode di bawah. Setelah bayar, klik Konfirmasi Pembayaran.';
+        paymentOverlayImage.src = 'images/qris.jpeg';
+        paymentOverlayImage.alt = 'Kode QRIS';
+      }
+
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      paymentOverlayAmount.textContent = `Total pembayaran: ${formatRupiah(totalAmount)}`;
+      paymentOverlayEl.classList.remove('hidden');
+      paymentOverlayEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function hidePaymentOverlay() {
+      paymentOverlayEl.classList.add('hidden');
+      paymentOverlayEl.setAttribute('aria-hidden', 'true');
+    }
+
+    function confirmPayment() {
+      paymentCheckEl.classList.add('visible');
+      payNowButton.disabled = true;
+      payNowButton.textContent = 'Memproses pembayaran...';
+
+      setTimeout(() => {
+        paymentCompleted = true;
+        hidePaymentOverlay();
+        payNowButton.disabled = false;
+        payNowButton.textContent = 'Konfirmasi Pembayaran';
+        checkoutForm.requestSubmit();
+      }, 1000);
+    }
+
+    payNowButton.addEventListener('click', confirmPayment);
+
+    function formatRupiah(value) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+      }).format(value);
+    }
+
+    function updateCartUI() {
+      cartItemsEl.innerHTML = '';
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartTotalEl.textContent = formatRupiah(total);
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p>Keranjang kosong. Tambahkan produk terlebih dahulu.</p>';
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.innerHTML = `
+          <div>
+            <span><strong>${item.name}</strong></span>
+            <small>${formatRupiah(item.price)} x ${item.quantity}</small>
+          </div>
+          <button type="button" data-index="${index}">Hapus</button>
+        `;
+        cartItemsEl.appendChild(itemEl);
+      });
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find((item) => item.name === name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function buildOrderMessage(name, email, address) {
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const itemsText = cart
+        .map((item) => `${item.name} - ${item.quantity} x ${formatRupiah(item.price)} = ${formatRupiah(item.price * item.quantity)}`)
+        .join('\n');
+
+      return `Halo Penjual,%0D%0A%0D%0ASaya ingin memesan produk dari toko Anda.%0D%0A%0D%0ADetail order:%0D%0A${itemsText}%0D%0A%0D%0ATotal: ${formatRupiah(total)}%0D%0A%0D%0ANama: ${name}%0D%0AEmail: ${email}%0D%0AAlamat: ${address}%0D%0A%0D%0ATerima kasih.`;
+    }
+
+    function createMailtoLink(subject, body) {
+      return `mailto:${SELLER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    }
+
+    function updatePaymentInstructions() {
+      const method = paymentMethodEl.value;
+      if (method === 'ewallet') {
+        paymentInstructionsEl.innerHTML = `
+          <p>Bayar menggunakan E-Wallet ke nomor berikut:</p>
+          <p><strong>Dana / OVO / LinkAja:</strong> 083148038815</p>
+          <p>Setelah transfer, lanjutkan klik tombol Checkout untuk mengirim detail order dan konfirmasi ke penjual.</p>
+        `;
+      } else if (method === 'qris') {
+        paymentInstructionsEl.innerHTML = `
+          <p>Bayar menggunakan QRIS dengan memindai kode berikut:</p>
+          <img src="images/qris.jpeg" alt="Kode QRIS">
+          <p>Pastikan pembayaran sudah selesai lalu klik Checkout untuk mengirim detail order dan konfirmasi ke penjual.</p>
+        `;
+      } else {
+        paymentInstructionsEl.innerHTML = `
+          <p>Pilih Order via Email untuk mengirim pesanan langsung ke penjual sebagai email order. Email wajib diisi untuk metode ini.</p>
+        `;
+      }
+      buyerEmailEl.required = method === 'email';
+    }
+
+    paymentMethodEl.addEventListener('change', () => {
+      paymentCompleted = false;
+      updatePaymentInstructions();
+    });
+    updatePaymentInstructions();
+
+    const buttons = document.querySelectorAll('.add-to-cart');
+    buttons.forEach((button) => {
+      button.addEventListener('click', (event) => {
+        const card = event.target.closest('.product-card');
+        const name = card.dataset.name;
+        const price = parseInt(card.dataset.price, 10);
+        addToCart(name, price);
+      });
+    });
+
+    cartItemsEl.addEventListener('click', (event) => {
+      if (event.target.matches('button[data-index]')) {
+        const index = Number(event.target.dataset.index);
+        removeFromCart(index);
+      }
+    });
+
+    checkoutForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (cart.length === 0) {
+        alert('Keranjang kosong. Tambahkan produk terlebih dahulu.');
+        return;
+      }
+
+      const buyerName = buyerNameEl.value.trim();
+      const buyerEmail = buyerEmailEl.value.trim();
+      const buyerAddress = buyerAddressEl.value.trim();
+      const paymentMethod = paymentMethodEl.value;
+
+      if (!buyerName || !buyerAddress || (paymentMethod === 'email' && !buyerEmail)) {
+        alert('Mohon lengkapi semua informasi sebelum checkout. Email wajib diisi jika memilih Order via Email.');
+        return;
+      }
+
+      if (paymentMethod !== 'email' && !paymentCompleted) {
+        showPaymentOverlay(paymentMethod);
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const itemsText = cart
+        .map((item) => `${item.name} - ${item.quantity} x ${formatRupiah(item.price)} = ${formatRupiah(item.price * item.quantity)}`)
+        .join('\n');
+
+      const methodName = paymentMethod === 'ewallet'
+        ? 'E-Wallet (Dana / OVO / LinkAja)'
+        : paymentMethod === 'qris'
+          ? 'QRIS'
+          : 'Order via Email';
+
+      const messageBody = `PESANAN BARU DARI TOKO\n\nNama: ${buyerName}\nEmail: ${buyerEmail}\nAlamat: ${buyerAddress}\nMetode Pembayaran: ${methodName}\n\nDETAIL PESANAN:\n${itemsText}\n\nTOTAL: ${formatRupiah(total)}`;
+
+      const formData = new FormData();
+      formData.append('_subject', `📦 Pesanan Baru dari ${buyerName}`);
+      formData.append('_captcha', 'false');
+      formData.append('_next', window.location.href);
+      formData.append('Nama', buyerName);
+      formData.append('Email', buyerEmail);
+      formData.append('Alamat', buyerAddress);
+      formData.append('Metode Pembayaran', methodName);
+      formData.append('Pesan', messageBody);
+
+      try {
+        const SELLER_EMAIL = 'muhammadwisnusaepudin@gmail.com';
+        const response = await fetch(`https://formsubmit.co/${SELLER_EMAIL}`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (response.ok) {
+          let confirmationText = `✓ Pesanan berhasil dikirim ke penjual!\n\nEmail: ${SELLER_EMAIL}\n\nKonfirmasi akan dikirim ke: ${buyerEmail}`;
+          if (paymentMethod === 'ewallet') {
+            confirmationText += `\n\nInstruksi: Bayar ke E-Wallet 083148038815 (Dana/OVO/LinkAja)`;
+          } else if (paymentMethod === 'qris') {
+            confirmationText += `\n\nInstruksi: Scan QRIS di halaman untuk menyelesaikan pembayaran.`;
+          }
+
+          alert(confirmationText);
+          cart.length = 0;
+          updateCartUI();
+          checkoutForm.reset();
+          paymentCompleted = false;
+          updatePaymentInstructions();
+        } else {
+          throw new Error('Gagal mengirim');
+        }
+      } catch (error) {
+        alert('❌ Gagal mengirim pesanan. Coba lagi atau hubungi penjual.');
+        console.error(error);
+      }
+    });
+
+    updateCartUI();
+  </script>
+</body>
+</html>
